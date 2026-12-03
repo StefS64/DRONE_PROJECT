@@ -24,12 +24,13 @@ Do pierwszego prototypu najlepiej wybrać **sześć VL53L5CX**: cztery poziome c
 
 Jeżeli system musi widzieć ściany we wszystkich kierunkach bez obracania drona, lepszym wyborem będzie **LD06 oraz dwa pionowe sensory ToF**. **Unitree L1** warto rozważyć dopiero po pomiarze zapasu ciągu, próbie z masą zastępczą i sprawdzeniu miejsca na ramie.
 
-| Wariant | Rodzaj danych i pole widzenia | Zasięg | Masa sensorów | Pobór mocy | Orientacyjny koszt | Najlepsze zastosowanie | Główne ograniczenie |
-|---|---|---|---:|---:|---:|---|---|
-| **Unitree L1** | chmura 3D, 360° × 90° | 10–30 m zależnie od wersji i celu | 230 g | ok. 6 W | 249–309 USD | najpełniejsze mapowanie 3D | duża masa i gabaryt; niewidoczna dolna półsfera |
-| **1 × CygLiDAR D2** | obraz 3D 160 × 60, 120° × 65° | ok. 2 m w 3D; do 7 m w 2D | ok. 31 g | 1,2 W | ok. 182 USD | przednie wykrywanie przeszkód | ślepe boki i tył, krótki zasięg 3D |
-| **3 × CygLiDAR D2** | trzy szerokie obrazy głębi, nominalnie 360° poziomo | ok. 2 m w 3D | ok. 93 g | 3,6 W | ok. 546 USD | bliskie pokrycie dookoła | wysoka cena i masa, słabe pokrycie pionowe |
-| **6 × VL53L1X** | sześć pojedynczych pomiarów, stożki 15–27° | do 4 m w dobrych warunkach | ok. 3 g na płytkach Pololu | ok. 0,34 W | ok. 138 USD | najlżejsze mapowanie płaskich wnętrz | bardzo rzadka mapa i duże martwe strefy |
-| **6 × VL53L5CX** | sześć obrazów 8 × 8, po 45° × 45° | do 4 m, mniej dla ciemnych celów | ok. 11,4 g na płytkach Adafruit | ok. 1,3–1,9 W | ok. 120 USD | lekki prototyp mapowania i nawigacji | luki w pokryciu poziomym; potrzebny obrót yaw |
-| **6 × VL53L8CX** | sześć obrazów 8 × 8, po 45° × 45° | do 4 m w dobrych warunkach | zależna od płytki | ok. 1,3 W dla układów | od ok. 45 EUR za układy | lekki system ToF odporniejszy na światło | trudniejsze zasilanie i mniej gotowego ROS 2 |
-| **LD06 + 2 pionowe ToF** | skan 2D 360° oraz pomiar góra–dół | LD06 do 12 m na jasnym celu | ok. 43–46 g | ok. 0,9 W + ToF | ok. 100–150 EUR/USD | ciągła nawigacja 360° i mapa 2,5D | brak pełnej geometrii nad i pod płaszczyzną skanu |
+| Wariant | Problem | Rodzaj danych i pole widzenia | Zasięg | Masa sensorów | Pobór mocy | Orientacyjny koszt | Najlepsze zastosowanie | Główne ograniczenie |
+|---|---|---|---|---:|---:|---:|---|---|
+| **[Rama SEEKER35](https://dronexpert.eu/rama-deepspace-seeker35-fpv-frame-35inch-dc-dla-dji-o4pro-p-16354.html)** *(odniesienie)* | — | — | — | 106 g (±5 g) | — | — | punkt odniesienia dla budżetu masy | — |
+| **[Unitree L1](https://shop.unitree.com/products/unitree-4d-lidar-l1)** | za ciężki | chmura 3D, 360° × 90° | 10–30 m zależnie od wersji i celu | 230 g | ok. 6 W | 249–309 USD | najpełniejsze mapowanie 3D | duża masa i gabaryt; niewidoczna dolna półsfera |
+| **[1 × CygLiDAR D2](https://www.sparkfun.com/cygbot-cyglidar-d2.html)** | martwe strefy | obraz 3D 160 × 60, 120° × 65° | ok. 2 m w 3D; do 7 m w 2D | ok. 31 g | 1,2 W | ok. 182 USD | przednie wykrywanie przeszkód | ślepe boki i tył, krótki zasięg 3D |
+| **[3 × CygLiDAR D2](https://www.sparkfun.com/cygbot-cyglidar-d2.html)** | za ciężki i drogi | trzy szerokie obrazy głębi, nominalnie 360° poziomo | ok. 2 m w 3D | ok. 93 g | 3,6 W | ok. 546 USD | bliskie pokrycie dookoła | wysoka cena i masa, słabe pokrycie pionowe |
+| **[6 × VL53L1X](https://www.pololu.com/product/3415)** | rzadka mapa | sześć pojedynczych pomiarów, stożki 15–27° | do 4 m w dobrych warunkach | ok. 3 g na płytkach Pololu | ok. 0,34 W | ok. 138 USD | najlżejsze mapowanie płaskich wnętrz | bardzo rzadka mapa i duże martwe strefy |
+| **[6 × VL53L5CX](https://www.adafruit.com/product/6503)** | luki azymutalne | sześć obrazów 8 × 8, po 45° × 45° | do 4 m, mniej dla ciemnych celów | ok. 11,4 g na płytkach Adafruit | ok. 1,3–1,9 W | ok. 120 USD | lekki prototyp mapowania i nawigacji | luki w pokryciu poziomym; potrzebny obrót yaw |
+| **[6 × VL53L8CX](https://www.pololu.com/product/3419)** | trudna integracja | sześć obrazów 8 × 8, po 45° × 45° | do 4 m w dobrych warunkach | zależna od płytki | ok. 1,3 W dla układów | od ok. 45 EUR za układy | lekki system ToF odporniejszy na światło | trudniejsze zasilanie i mniej gotowego ROS 2 |
+| **[LD06](https://www.robot-maker.com/shop/capteurs/468-lidar-ld06-468.html) + 2 pionowe ToF** | brak 3D w pionie | skan 2D 360° oraz pomiar góra–dół | LD06 do 12 m na jasnym celu | ok. 43–46 g | ok. 0,9 W + ToF | ok. 100–150 EUR/USD | ciągła nawigacja 360° i mapa 2,5D | brak pełnej geometrii nad i pod płaszczyzną skanu |
