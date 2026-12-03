@@ -1,0 +1,140 @@
+\chapter{Zestawienie rozwiązań i podobnych projektów}
+
+\section{Tabela decyzyjna dla managera}
+
+Tabela pokazuje warianty w postaci możliwej do zakupu i przetestowania. Dla
+sensorów ST masa, napięcie i koszt dotyczą wskazanej płytki nośnej, a nie samego
+układu LGA.
+
+\begin{landscape}
+\thispagestyle{scrheadings}
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{longtable}{@{}L{20mm}L{25mm}L{14mm}L{20mm}L{21mm}L{22mm}L{28mm}L{28mm}L{25mm}L{18mm}@{}}
+  \toprule
+  \textbf{Rozwiązanie} & \textbf{Specyfikacja} & \textbf{Waga} &
+  \textbf{FoV} & \textbf{Napięcie} & \textbf{Koszt} &
+  \textbf{Plusy} & \textbf{Minusy} & \textbf{Paper} & \textbf{Producent} \\
+  \midrule
+  \endfirsthead
+  \multicolumn{10}{l}{\footnotesize\color{Muted}Tabela decyzyjna -- ciąg dalszy}\\[2pt]
+  \toprule
+  \textbf{Rozwiązanie} & \textbf{Specyfikacja} & \textbf{Waga} &
+  \textbf{FoV} & \textbf{Napięcie} & \textbf{Koszt} &
+  \textbf{Plusy} & \textbf{Minusy} & \textbf{Paper} & \textbf{Producent} \\
+  \midrule
+  \endhead
+  \bottomrule
+  \endfoot
+
+  \textbf{6 $\times$ VL53L5CX} & 6 obrazów 8 $\times$ 8; zasięg do 4~m &
+  11,4~g & 45° $\times$ 45° każdy (65° po przekątnej) & 3--5~V, płytki Adafruit &
+  \href{https://www.adafruit.com/product/6503}{119,70~USD} &
+  64 strefy, mała masa, dokładny model sprawdzony na małych dronach &
+  luki w azymucie; sześć urządzeń I²C; większe wymagania pamięciowe &
+  \href{https://doi.org/10.1109/JIOT.2023.3339254}{NanoSLAM};
+  \href{https://arxiv.org/abs/2208.12624}{obstacle avoidance} &
+  \href{https://www.st.com/en/imaging-and-photonics-solutions/vl53l5cx.html}{ST} \\
+  \addlinespace
+  \textbf{6 $\times$ VL53L8CX} & 6 obrazów 8 $\times$ 8; zasięg do 4~m &
+  4,2~g & 45° $\times$ 45° każdy (65° po przekątnej) & 3,2--5,5~V, płytki Pololu &
+  \href{https://www.pololu.com/product/3419}{137,70~USD} &
+  dobra praca w świetle, 64 strefy, I²C lub SPI, lekkie nośniki &
+  większy prąd; bardziej złożone zasilanie układu; paper na większym dronie &
+  \href{https://doi.org/10.3390/s26041140}{Sensors 2026} &
+  \href{https://www.st.com/en/imaging-and-photonics-solutions/vl53l8cx.html}{ST} \\
+  \addlinespace
+  \textbf{LD06 + 2 VL53L5CX} & skan 2D do 12~m + 2 obrazy 8 $\times$ 8 do 4~m &
+  ok. 45,8~g & 360° poziomo + 45° $\times$ 45° góra/dół &
+  LD06: 4,5--5,5~V; ToF: 3--5~V & ok. 116~USD &
+  pełne pokrycie poziome; prosty model 2,5D; dostępny ROS~2 &
+  wirnik i element ruchomy; zniekształcenia przy przechyle; brak pełnego 3D &
+  brak exact; \href{https://doi.org/10.3390/vehicles3040046}{RTOB używa A2M4} &
+  \href{https://github.com/ldrobotSensorTeam/ldlidar_stl_ros2}{LDROBOT} \\
+  \addlinespace
+  \textbf{6 $\times$ VL53L1X} & 6 pojedynczych odległości; zasięg do 4~m &
+  3,0~g & programowalne 15--27° każdy & 2,6--5,5~V, płytki Pololu &
+  \href{https://www.pololu.com/product/3415}{126,66~USD} &
+  najniższa masa; prosta integracja; dokładnie sześć sensorów w paperze &
+  rzadka mapa; duże martwe strefy; wspólny adres I²C wymaga XSHUT &
+  \href{https://doi.org/10.3390/drones6110352}{Drones 2022} &
+  \href{https://www.st.com/en/imaging-and-photonics-solutions/vl53l1x.html}{ST} \\
+  \addlinespace
+  \textbf{CygLiDAR D2} & 3D 160 $\times$ 60 do 2~m + skan 2D do 7~m &
+  31~g & 120° $\times$ 65° w 3D & 5~V, do 500~mA &
+  \href{https://www.sparkfun.com/cygbot-cyglidar-d2.html}{181,95~USD} &
+  jednoczesne dane 2D/3D; brak części ruchomych; ROS~1/2 &
+  tylko przedni sektor; krótki zasięg 3D; wysoki koszt za jeden kierunek &
+  brak znalezionego paperu UAV &
+  \href{https://cygbot.com/s2/s2_1.php}{Cygbot} \\
+  \addlinespace
+  \textbf{Unitree L1} & chmura 3D; zasięg 10--30~m & 230~g &
+  360° $\times$ 90° & 12~V DC &
+  \href{https://shop.unitree.com/products/unitree-4d-lidar-l1}{249~USD} &
+  najpełniejsza geometria; daleki zasięg; zintegrowana IMU &
+  ok. 6~W; zbyt ciężki dla 3,5 cala; drgania i niewidoczna dolna półsfera &
+  brak recenzowanego; \href{https://matteogiger.ch/projects/lidar-slam.html}{projekt UAV} &
+  \href{https://www.unitree.com/LiDAR/}{Unitree} \\
+\end{longtable}
+\end{landscape}
+
+\small
+\textcolor{Muted}{Koszty orientacyjne na 3 grudnia 2026 r., bez podatków,
+wysyłki, przewodów i mocowań. Dla sześciu płytek Pololu zastosowano próg cenowy
+5+; koszt wariantu LD06 oparto na cenie detalicznej ok. 76~USD i dwóch płytkach
+VL53L5CX po 19,95~USD.}
+\normalsize
+
+\begin{decisionbox}[title={Rekomendowana decyzja}]
+Rozpocząć od 6 $\times$ VL53L5CX, a jako test porównawczy zbudować wariant
+LD06 + dwa pionowe ToF. VL53L8CX pozostawić jako ścieżkę modernizacji po
+potwierdzeniu budżetu mocy i sposobu integracji.
+\end{decisionbox}
+
+\section{Dowody z podobnych projektów}
+
+Poniższe realizacje pokazują różne kompromisy między masą, gęstością danych i
+autonomią. Nie należy przenosić ich wyników bezpośrednio na Dron Mapper, ponieważ
+różnią się platformą, środowiskiem i metodą estymacji ruchu.
+
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{longtable}{@{}L{26mm}L{21mm}L{21mm}L{33mm}L{33mm}@{}}
+  \toprule
+  \textbf{Projekt} & \textbf{Platforma} & \textbf{Sensory} &
+  \textbf{Co pokazano} & \textbf{Znaczenie i ograniczenie} \\
+  \midrule
+  \endfirsthead
+  \multicolumn{5}{l}{\footnotesize\color{Muted}Zestawienie projektów -- ciąg dalszy}\\[2pt]
+  \toprule
+  \textbf{Projekt} & \textbf{Platforma} & \textbf{Sensory} &
+  \textbf{Co pokazano} & \textbf{Znaczenie i ograniczenie} \\
+  \midrule
+  \endhead
+  \bottomrule
+  \endfoot
+
+  \textbf{Microdrone-Based Indoor Mapping with Graph SLAM} & mikrodron 182 $\times$ 158 $\times$ 56~mm; ok. 401,5~g & 6 $\times$ VL53L1X, optical flow, IMU & rzeczywiste mapowanie ścian, podłogi i sufitu; grafowy SLAM i domknięcia pętli & najmocniejszy punkt odniesienia dla sześciu kierunków; mapa rzadka, lot nie był w pełni autonomiczny \\
+  \addlinespace
+  \textbf{NanoSLAM} & Crazyflie 2.1; ok. 44~g z wyposażeniem & 4 $\times$ VL53L5CX, Flow deck, GAP9 & autonomiczny, pokładowy SLAM i mapowanie 2D & potwierdza użyteczność wielostrefowych ToF; brak podłogi, sufitu i pełnej mapy 3D \\
+  \addlinespace
+  \textbf{Low-Cost Perception System for Confined Spaces} & quadkopter do inspekcji zbiorników & 12 $\times$ VL53L8CX, Teensy 4.1 & pełne pokrycie otoczenia, unikanie kolizji i lot w makiecie zbiornika & bezpośredni dowód dla L8CX; platforma większa niż Dron Mapper \\
+  \addlinespace
+  \textbf{Matrix ToF Drones} & Crazyflie 2.1; ok. 35~g & przedni VL53L5CX, Flow deck & pokładowe omijanie przeszkód w nieznanym wnętrzu & dowód dla nawigacji lokalnej; nie tworzono mapy SLAM \\
+  \addlinespace
+  \textbf{L1 + FAST-LIO / Point-LIO} & dron ok. 2,45~kg, Pixhawk 4 i Jetson & Unitree L1, IMU & krótki stabilny lot we wnętrzu z odometrią LiDAR & pokazuje jakość danych i problem drgań wirnika; platforma wielokrotnie większa od Dron Mapper \\
+  \addlinespace
+  \textbf{RTOB SLAM} & heksakopter ok. 0,9~m & RPLIDAR A2M4, dolny dalmierz, IMU & mapowanie i lokalizacja 2D w czasie rzeczywistym & wspiera architekturę 360° + wysokość; nie używa LD06 i nie dowodzi wykonalności na dronie 3,5 cala \\
+\end{longtable}
+\normalsize
+
+\section{Wnioski dla projektu}
+\begin{enumerate}
+  \item Sześć prostych kierunków może wystarczyć do odtworzenia płaskiej
+    geometrii pomieszczenia, jeżeli estymacja ruchu jest stabilna.
+  \item Wielostrefowy ToF poprawia lokalne wykrywanie przeszkód bez dużego
+    wzrostu masy, ale cztery moduły poziome pozostawiają luki w azymucie.
+  \item Skaner 360 stopni upraszcza obserwację ścian, lecz pozostaje rozwiązaniem
+    planarnym i wymaga korekcji przechyłu drona.
+  \item Pełny LiDAR 3D przenosi ryzyko z algorytmu na mechanikę, energię i udźwig.
+\end{enumerate}

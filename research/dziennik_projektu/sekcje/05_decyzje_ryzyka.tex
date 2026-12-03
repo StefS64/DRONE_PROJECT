@@ -1,0 +1,40 @@
+\chapter{Decyzje, ryzyka i backlog}
+
+\section{Rejestr decyzji}
+\begin{tabularx}{\textwidth}{@{}L{18mm}L{25mm}Y Y@{}}
+  \toprule
+  \textbf{ID} & \textbf{Data} & \textbf{Decyzja i uzasadnienie} & \textbf{Warunek ponownego otwarcia} \\
+  \midrule
+  DEC-001 & 03.12.2026 & Pierwszym kandydatem do prototypu jest 6 $\times$ VL53L5CX: najlepszy obecnie kompromis masy, kosztu i ilości danych. & Wyniki testu zasięgu albo integracji kilku sensorów nie spełnią kryteriów. \\
+  DEC-002 & 03.12.2026 & Unitree L1 pozostaje wariantem rezerwowym do czasu pomiaru udźwigu i miejsca na ramie. & Test z masą zastępczą potwierdzi stabilny lot i akceptowalny czas lotu. \\
+  DEC-003 & \placeholder{data} & \placeholder{decyzja i dowody} & \placeholder{co może ją zmienić} \\
+  \bottomrule
+\end{tabularx}
+
+\section{Rejestr ryzyk}
+\begin{tabularx}{\textwidth}{@{}L{43mm}L{25mm}L{25mm}Y@{}}
+  \toprule
+  \textbf{Ryzyko} & \textbf{Prawdop.} & \textbf{Wpływ} & \textbf{Ograniczenie / test} \\
+  \midrule
+  Zbyt mały zapas ciągu i czasu lotu & wysokie & wysoki & pomiar masy, thrust stand i test z masą zastępczą \\
+  Martwe strefy między sensorami & wysokie & wysoki & model pól widzenia, test przeszkód i kontrolowane obroty yaw \\
+  Błędy na czarnych, szklanych i skośnych powierzchniach & wysokie & wysoki & test materiałów; łączenie pomiarów i zachowawcze progi \\
+  Dryf estymacji pozy & wysokie & wysoki & pętle testowe, optical flow/VIO i domknięcia pętli \\
+  Zakłócenia zasilania i drgania & średnie & wysoki & osobna filtracja, log napięcia, sztywne mocowanie i analiza widma \\
+  Utrata łącza z obliczeniami zewnętrznymi & średnie & wysoki & lokalny stan bezpieczny, limit prędkości i procedura lądowania \\
+  \bottomrule
+\end{tabularx}
+
+\section{Backlog badań}
+\begin{tabularx}{\textwidth}{@{}L{18mm}Y L{26mm}L{28mm}@{}}
+  \toprule
+  \textbf{ID} & \textbf{Zadanie / kryterium ukończenia} & \textbf{Priorytet} & \textbf{Stan} \\
+  \midrule
+  BAD-001 & Budżet masy i energii kompletnego drona, łącznie z przewodami i mocowaniami & P0 & \status{do zrobienia} \\
+  BAD-002 & Stanowiskowy test VL53L5CX na co najmniej czterech materiałach i trzech kątach & P0 & \status{do zrobienia} \\
+  BAD-003 & Równoległy odczyt 6 sensorów przez XIAO ESP32-S3 z timestampami & P0 & \status{do zrobienia} \\
+  BAD-004 & Porównanie optical flow, VIO i odometrii opartej na odległościach & P1 & \status{do zrobienia} \\
+  BAD-005 & Prototyp mapy pomieszczenia z odtworzeniem trajektorii i metryką błędu & P1 & \status{do zrobienia} \\
+  BAD-006 & Test lokalnego zachowania awaryjnego po utracie telemetrii & P1 & \status{do zrobienia} \\
+  \bottomrule
+\end{tabularx}

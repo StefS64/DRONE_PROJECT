@@ -1,0 +1,61 @@
+\chapter{Dziennik prac}
+
+\section{Iteracja 1: 13.11--27.11}
+
+\subsection{Plan i cele}
+\begin{itemize}
+  \item uruchomienie i rozpoznanie możliwości modułu XIAO ESP32-S3;
+  \item rozpoznanie wariantów LiDAR/ToF oraz określenie wymagań pomiarowych;
+  \item wstępny przegląd lokalizacji, SLAM i planowania trasy w nieznanym otoczeniu;
+  \item wybór pierwszego, możliwie lekkiego wariantu do testów stanowiskowych.
+\end{itemize}
+
+\subsection{Wykonane prace}
+\begin{tabularx}{\textwidth}{@{}L{43mm}Y L{28mm}@{}}
+  \toprule
+  \textbf{Zadanie} & \textbf{Rezultat / dowód} & \textbf{Stan} \\
+  \midrule
+  Porównanie sensorów & Opracowano wstępne porównanie Unitree L1, CygLiDAR D2,
+  VL53L1X, VL53L5CX, VL53L8CX oraz LD06 z pionowymi ToF. & \status{wykonane} \\
+  XIAO ESP32-S3 & \placeholder{wersja środowiska, test interfejsów, zużycie pamięci} & \status{w toku} \\
+  Nawigacja w nieznanym wnętrzu & \placeholder{przejrzane algorytmy i najważniejsze wnioski} & \status{w toku} \\
+  Dane z testów & \placeholder{lokalizacja logów i opis konfiguracji} & \status{brak} \\
+  \bottomrule
+\end{tabularx}
+
+\subsection{Wnioski i otwarte pytania}
+\begin{itemize}
+  \item Najbardziej obiecującym lekkim punktem startowym jest układ kilku
+    wielostrefowych sensorów ToF; wymaga on aktywnego uzupełniania martwych stref.
+  \item Nie znamy jeszcze rzeczywistego budżetu masy, energii i miejsca na ramie.
+  \item Należy ustalić, czy XIAO ESP32-S3 ma tylko agregować dane, czy również
+    realizować lokalne funkcje bezpieczeństwa.
+  \item Trzeba wybrać metodę estymacji przesunięcia: optical flow, VIO albo
+    odometria oparta na danych LiDAR/ToF.
+\end{itemize}
+
+\subsection{Następne kroki}
+\begin{enumerate}
+  \item Zważyć kompletny dron i zmierzyć zapas ciągu z masą zastępczą.
+  \item Uruchomić pojedynczy VL53L5CX i zmierzyć zasięg na typowych powierzchniach wnętrza.
+  \item Zweryfikować równoległą obsługę kilku sensorów oraz przepływ danych przez XIAO ESP32-S3.
+  \item Zdefiniować format logu z timestampami wspólnymi dla ToF, IMU i kontrolera lotu.
+\end{enumerate}
+
+\section{Szablon kolejnej iteracji}
+Skopiuj tę sekcję, nadaj jej zakres dat i zastąp pola opisem wyników.
+
+\subsection*{Plan i cele}
+\placeholder{3--5 mierzalnych celów iteracji}
+
+\subsection*{Wykonane prace}
+\placeholder{co wykonano, w jakiej konfiguracji i gdzie znajdują się dane}
+
+\subsection*{Wyniki}
+\placeholder{liczby, wykresy, obserwacje i niepewności}
+
+\subsection*{Decyzje i uzasadnienie}
+\placeholder{co przyjęto lub odrzucono oraz na podstawie jakich dowodów}
+
+\subsection*{Następne kroki}
+\placeholder{zadania, właściciele i kryteria ukończenia}

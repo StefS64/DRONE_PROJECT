@@ -1,0 +1,307 @@
+\chapter{Badania}
+
+\section{Sprzęt}
+
+\subsection{Kryteria oceny sensorów}
+Najważniejsze kryteria dla drona 3,5 cala to: masa całego toru pomiarowego,
+pobór mocy, martwe strefy, minimalny i użyteczny zasięg, odporność na światło
+i rodzaj powierzchni, przepustowość interfejsu oraz koszt integracji z ROS~2.
+
+\begin{warningbox}
+  Maksymalny zasięg katalogowy zależy od reflektancji powierzchni, oświetlenia,
+  kąta padania i ustawień sensora. Podane masy nie obejmują przewodów, mocowań,
+  przetwornic ani osłon, o ile nie zaznaczono inaczej.
+\end{warningbox}
+
+\section{Karty sensorów i dowody z literatury}
+
+Każda karta rozdziela dane katalogowe od dowodu zastosowania na platformie
+badawczej. Określenie \emph{dokładny model} oznacza, że nazwa sensora występuje
+wprost w publikacji. Jeżeli paper używa tylko podobnej architektury, jest to
+zaznaczone bez utożsamiania urządzeń.
+
+\Needspace{0.43\textheight}
+\subsection{Unitree L1}
+\noindent
+\begin{minipage}[t]{0.35\textwidth}
+  \centering
+  \includegraphics[width=\linewidth,height=42mm,keepaspectratio]{assets/unitree_l1.png}
+  \captionof{figure}{Wizualizacja przekroju Unitree L1. Źródło: \href{https://www.unitree.com/LiDAR/}{Unitree Robotics}.}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.61\textwidth}
+  \small
+  \begin{tabularx}{\linewidth}{@{}L{29mm}Y@{}}
+    \toprule
+    \textbf{Parametr} & \textbf{Wartość} \\
+    \midrule
+    Dane / FoV & chmura 3D; 360° $\times$ 90° \\
+    Zasięg & PM: 10--20 m; RM: 15--30 m, zależnie od reflektancji \\
+    Masa / moc & 230 g / typowo ok. 6 W \\
+    Interfejs & UART 3,3 V; zintegrowana IMU \\
+    Ocena dla 3,5 cala & najbogatsza geometria, ale wysokie ryzyko masy, gabarytu i drgań \\
+    \bottomrule
+  \end{tabularx}
+\end{minipage}
+
+\begin{evidencebox}[title={Użycie w literaturze i projektach}]
+Nie znaleziono recenzowanego paperu pokazującego L1 na mikrodronie zbliżonym do
+Dron Mapper. Udokumentowany projekt \href{https://matteogiger.ch/projects/lidar-slam.html}{Matteo Gigera,
+\emph{LiDAR SLAM Upgrade}} używa dokładnie Unitree L1 z FAST-LIO/Point-LIO,
+lecz na dronie ok. 2,45 kg. Jest to projekt inżynierski, nie publikacja recenzowana.
+\end{evidencebox}
+
+\Needspace{0.43\textheight}
+\subsection{CygLiDAR D2}
+\noindent
+\begin{minipage}[t]{0.35\textwidth}
+  \centering
+  \includegraphics[width=\linewidth,height=42mm,keepaspectratio]{assets/cyglidar_d2.jpg}
+  \captionof{figure}{CygLiDAR D2 z akcesoriami. Źródło zdjęcia: \href{https://www.sparkfun.com/cygbot-cyglidar-d2.html}{SparkFun}.}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.61\textwidth}
+  \small
+  \begin{tabularx}{\linewidth}{@{}L{29mm}Y@{}}
+    \toprule
+    \textbf{Parametr} & \textbf{Wartość} \\
+    \midrule
+    Dane / FoV & obraz 3D 160 $\times$ 60; 120° $\times$ 65° \\
+    Zasięg & ok. 2 m w 3D; do 7 m w 2D \\
+    Masa / moc & ok. 31 g / 1,2 W na moduł \\
+    Interfejs & UART 3,3 V; do 3 Mbit/s \\
+    Ocena dla 3,5 cala & użyteczny z przodu; wariant 3 sztuk to ok. 93 g i wysoki koszt \\
+    \bottomrule
+  \end{tabularx}
+\end{minipage}
+
+\begin{evidencebox}[title={Użycie w literaturze i projektach}]
+W przejrzanych źródłach nie znaleziono recenzowanego paperu z D2 na dronie.
+Demonstracja producenta \emph{2D SLAM with 3D Depth and Amplitude Data by
+CygLiDAR D2} używa D2, Jetsona Nano i robota naziemnego iRobot Create 3;
+nie jest dowodem działania na UAV.
+\end{evidencebox}
+
+\Needspace{0.43\textheight}
+\subsection{VL53L1X}
+\noindent
+\begin{minipage}[t]{0.35\textwidth}
+  \centering
+  \includegraphics[width=\linewidth,height=42mm,keepaspectratio]{assets/vl53l1x.jpg}
+  \captionof{figure}{Układ VL53L1X. Źródło zdjęcia: \href{https://www.st.com/resource/en/datasheet/vl53l1x.pdf}{karta katalogowa STMicroelectronics}.}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.61\textwidth}
+  \small
+  \begin{tabularx}{\linewidth}{@{}L{29mm}Y@{}}
+    \toprule
+    \textbf{Parametr} & \textbf{Wartość} \\
+    \midrule
+    Dane / FoV & pojedyncza odległość; programowalne ok. 15--27° \\
+    Zasięg & do 4 m w sprzyjających warunkach \\
+    Masa / moc & ok. 3 g / ok. 0,34 W dla 6 płytek Pololu \\
+    Interfejs & I²C; wspólne adresy wymagają sekwencji XSHUT \\
+    Ocena dla 3,5 cala & bardzo lekki, lecz daje rzadką mapę i duże martwe strefy \\
+    \bottomrule
+  \end{tabularx}
+\end{minipage}
+
+\begin{evidencebox}[title={Dokładny model w paperze}]
+Karam i in., \href{https://doi.org/10.3390/drones6110352}{\emph{Microdrone-Based
+Indoor Mapping with Graph SLAM}}, \emph{Drones} 6(11), 352, 2022,
+DOI: 10.3390/drones6110352. Mikrodron używał dokładnie sześciu VL53L1X:
+pięciu w Multi-ranger deck i jednego w Flow deck.
+\end{evidencebox}
+
+\Needspace{0.48\textheight}
+\subsection{VL53L5CX}
+\noindent
+\begin{minipage}[t]{0.35\textwidth}
+  \centering
+  \includegraphics[width=\linewidth,height=42mm,keepaspectratio]{assets/vl53l5cx.jpg}
+  \captionof{figure}{Układ VL53L5CX. Źródło zdjęcia: \href{https://www.st.com/resource/en/datasheet/vl53l5cx.pdf}{karta katalogowa STMicroelectronics}.}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.61\textwidth}
+  \small
+  \begin{tabularx}{\linewidth}{@{}L{29mm}Y@{}}
+    \toprule
+    \textbf{Parametr} & \textbf{Wartość} \\
+    \midrule
+    Dane / FoV & 8 $\times$ 8 stref; 45° $\times$ 45° \\
+    Zasięg & do 4 m; 15 Hz dla 8 $\times$ 8 \\
+    Masa / moc & ok. 11,4 g / 1,3--1,9 W dla 6 płytek Adafruit \\
+    Interfejs & I²C do 1 MHz \\
+    Ocena dla 3,5 cala & najlepszy kompromis; cztery kierunki wymagają obrotu yaw \\
+    \bottomrule
+  \end{tabularx}
+\end{minipage}
+
+\begin{evidencebox}[title={Dokładny model w paperach}]
+\textbf{NanoSLAM:} Niculescu i in., \emph{IEEE Internet of Things Journal}
+11(8), 2024, DOI: \href{https://doi.org/10.1109/JIOT.2023.3339254}{10.1109/JIOT.2023.3339254}:
+4 $\times$ VL53L5CX na 44-gramowym Crazyflie, SLAM w pełni pokładowy.
+\textbf{Obstacle avoidance:} Müller i in.,
+\href{https://arxiv.org/abs/2208.12624}{\emph{Robust and Efficient Depth-based
+Obstacle Avoidance for Autonomous Miniaturized UAVs}}, 2022: dokładnie VL53L5CX
+na 35-gramowym Crazyflie.
+\end{evidencebox}
+
+\Needspace{0.46\textheight}
+\subsection{VL53L8CX}
+\noindent
+\begin{minipage}[t]{0.35\textwidth}
+  \centering
+  \includegraphics[width=\linewidth,height=42mm,keepaspectratio]{assets/vl53l8cx.jpg}
+  \captionof{figure}{Układ VL53L8CX. Źródło zdjęcia: \href{https://www.st.com/resource/en/datasheet/vl53l8cx.pdf}{karta katalogowa STMicroelectronics}.}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.61\textwidth}
+  \small
+  \begin{tabularx}{\linewidth}{@{}L{29mm}Y@{}}
+    \toprule
+    \textbf{Parametr} & \textbf{Wartość} \\
+    \midrule
+    Dane / FoV & 8 $\times$ 8 stref; 45° $\times$ 45° \\
+    Zasięg & do 4 m; lepsza praca w świetle otoczenia \\
+    Masa / moc & 0,7 g na płytce Pololu / ok. 3 W dla 6 płytek przy 5 V \\
+    Zasilanie & 3,2--5,5 V na płytce; układ wymaga 3,3 V, 1,8 V i 1,2/1,8 V I/O \\
+    Interfejs & I²C lub SPI \\
+    Ocena dla 3,5 cala & technicznie mocny następca L5CX, ale trudniejsza integracja \\
+    \bottomrule
+  \end{tabularx}
+\end{minipage}
+
+\begin{evidencebox}[title={Dokładny model w paperze}]
+Basnet, Andersen i Boukas,
+\href{https://doi.org/10.3390/s26041140}{\emph{Design and Implementation of a
+Low-Cost Perception System for Aerial Robots in Confined Spaces}},
+\emph{Sensors} 26(4), 1140, 2026, DOI: 10.3390/s26041140. System wykorzystuje
+dokładnie 12 $\times$ VL53L8CX do pokrycia otoczenia drona i unikania kolizji.
+\end{evidencebox}
+
+\Needspace{0.46\textheight}
+\subsection{LDROBOT LD06 z dwoma pionowymi ToF}
+\noindent
+\begin{minipage}[t]{0.35\textwidth}
+  \centering
+  \includegraphics[width=\linewidth,height=42mm,keepaspectratio]{assets/ld06.jpg}
+  \captionof{figure}{Skaner LDROBOT LD06. Źródło zdjęcia: \href{https://ardupilot.org/rover/docs/common-ld06.html}{dokumentacja ArduPilot}.}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.61\textwidth}
+  \small
+  \begin{tabularx}{\linewidth}{@{}L{29mm}Y@{}}
+    \toprule
+    \textbf{Parametr} & \textbf{Wartość} \\
+    \midrule
+    Dane / FoV & skan 2D 360° + pomiar podłogi i sufitu \\
+    Zasięg & LD06 do 12 m na jasnym celu \\
+    Masa / moc & ok. 45,8 g / ok. 0,9 W + dwa VL53L5CX \\
+    Interfejs & UART 230 400 bit/s; oficjalny pakiet ROS 2 \\
+    Ocena dla 3,5 cala & dobre ściany dookoła, ale tylko mapa 2,5D \\
+    \bottomrule
+  \end{tabularx}
+\end{minipage}
+
+\begin{evidencebox}[title={Model dokładny a paper referencyjny}]
+W przejrzanych źródłach nie znaleziono paperu UAV wykorzystującego dokładnie
+LD06. Najbliższa architektura to Bauersfeld i Ducard,
+\href{https://doi.org/10.3390/vehicles3040046}{\emph{RTOB SLAM}},
+\emph{Vehicles} 3(4), 2021, DOI: 10.3390/vehicles3040046, ale paper używa
+\textbf{RPLIDAR A2M4}, a nie LD06. Jest to dowód dla koncepcji „LiDAR 2D +
+wysokość”, nie dla konkretnego modelu LD06.
+\end{evidencebox}
+
+\section{Wnioski z porównania}
+\textbf{Unitree L1} daje najpełniejszą geometrię 3D i 360 stopni w poziomie,
+ale 230~g, około 6~W i duży gabaryt czynią go wariantem wysokiego ryzyka dla
+drona 3,5 cala. W typowym ustawieniu nie obejmuje dolnej półsfery.
+
+\textbf{CygLiDAR D2} jest lżejszy i daje obraz głębi 160~$\times$~60, lecz
+jeden moduł pozostawia ślepe boki i tył, a kilka sztuk szybko zwiększa masę i koszt.
+
+\textbf{VL53L1X} jest bardzo lekki i został użyty w badaniach nad mapowaniem
+wnętrz przez mikrodrona. Pojedynczy promień z każdego kierunku tworzy jednak
+rzadką mapę i łatwo pomija małe przeszkody.
+
+\textbf{VL53L5CX} dostarcza 64 strefy w polu 45~$\times$~45 stopni. Sześć
+modułów stanowi najlepszy kompromis dla pierwszego prototypu, ale cztery sensory
+poziome nie pokrywają stale całego azymutu, więc mapa wymaga kontrolowanych obrotów yaw.
+
+\textbf{VL53L8CX} ma podobną geometrię pomiaru, lepszą odporność na światło
+otoczenia i SPI. Integracja zasilania oraz oprogramowania jest trudniejsza.
+
+\textbf{LD06 z dwoma pionowymi ToF} zapewnia natychmiastowy skan 360 stopni
+w jednej płaszczyźnie oraz osobne pomiary podłogi i sufitu. To dobry wariant do
+nawigacji 2D i mapy 2,5D, lecz nie daje pełnej geometrii 3D.
+
+\subsection{Tabela porównawcza}
+\begin{landscape}
+\thispagestyle{scrheadings}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{longtable}{@{}L{25mm}L{39mm}L{20mm}L{18mm}L{19mm}L{21mm}L{39mm}L{37mm}@{}}
+  \toprule
+  \textbf{Wariant} & \textbf{Dane i pole widzenia} & \textbf{Zasięg} &
+  \textbf{Masa} & \textbf{Moc} & \textbf{Koszt} &
+  \textbf{Najlepsze zastosowanie} & \textbf{Główne ograniczenie} \\
+  \midrule
+  \endfirsthead
+  \multicolumn{8}{l}{\footnotesize\color{Muted}Tabela porównawcza -- ciąg dalszy}\\[2pt]
+  \toprule
+  \textbf{Wariant} & \textbf{Dane i pole widzenia} & \textbf{Zasięg} &
+  \textbf{Masa} & \textbf{Moc} & \textbf{Koszt} &
+  \textbf{Najlepsze zastosowanie} & \textbf{Główne ograniczenie} \\
+  \midrule
+  \endhead
+  \bottomrule
+  \endfoot
+
+  \textbf{Unitree L1} & chmura 3D; 360° $\times$ 90° & 10--30~m & 230~g & ok. 6~W & 249~USD & pełniejsze mapowanie 3D & masa, gabaryt i niewidoczna dolna półsfera \\
+  \addlinespace
+  \textbf{1 $\times$ CygLiDAR D2} & obraz 3D 160 $\times$ 60; 120° $\times$ 65° & ok. 2~m w 3D; do 7~m w 2D & 31~g & 1,2~W & 181,95~USD & przednie wykrywanie przeszkód & ślepe boki i tył; krótki zasięg 3D \\
+  \addlinespace
+  \textbf{3 $\times$ CygLiDAR D2} & trzy obrazy głębi; nominalnie 360° w poziomie & ok. 2~m w 3D & 93~g & 3,6~W & 545,85~USD & bliskie pokrycie dookoła & duża masa i cena; ograniczone pokrycie pionowe \\
+  \addlinespace
+  \textbf{6 $\times$ VL53L1X} & sześć pojedynczych pomiarów; stożki 15--27° & do 4~m & 3~g dla płytek Pololu & ok. 0,34~W & 126,66~USD & najlżejsze mapowanie płaskich wnętrz & rzadka mapa i duże martwe strefy \\
+  \addlinespace
+  \textbf{6 $\times$ VL53L5CX} & sześć obrazów 8 $\times$ 8; każdy 45° $\times$ 45° & do 4~m & 11,4~g dla płytek Adafruit & ok. 1,3--1,9~W & 119,70~USD & lekki prototyp mapowania i nawigacji & luki poziome; potrzebne obroty yaw \\
+  \addlinespace
+  \textbf{6 $\times$ VL53L8CX} & sześć obrazów 8 $\times$ 8; każdy 45° $\times$ 45° & do 4~m & 4,2~g dla płytek Pololu & ok. 3~W przy 5~V & 137,70~USD & lekki ToF o lepszej odporności na światło & trudniejsze zasilanie i mniej gotowego ROS~2 \\
+  \addlinespace
+  \textbf{LD06 + 2 VL53L5CX} & skan 2D 360° oraz pomiar góra--dół & LD06 do 12~m na jasnym celu & ok. 45,8~g & ok. 0,9~W + dwa ToF & ok. 116~USD & ciągła nawigacja 360° i mapa 2,5D & brak pełnej geometrii poza płaszczyzną skanu \\
+\end{longtable}
+\end{landscape}
+
+\subsection{Rekomendacja i test rozstrzygający}
+Pierwszy prototyp powinien użyć sześciu \textbf{VL53L5CX}: czterech poziomych
+co 90 stopni oraz po jednym w górę i w dół. Jeżeli kluczowe okaże się ciągłe
+widzenie ścian dookoła bez obracania drona, należy porównać go z wariantem
+\textbf{LD06 + dwa pionowe ToF}. Unitree L1 warto rozważyć dopiero po teście
+ciągu z masą zastępczą i sprawdzeniu miejsca na ramie.
+
+\begin{summarybox}
+  \textbf{Najbliższy eksperyment:} zmierzyć rzeczywisty zasięg pojedynczego
+  VL53L5CX na białej i ciemnej ścianie, szkle oraz powierzchni ustawionej pod
+  kątem. Zapisać odsetek poprawnych stref, szum, częstotliwość i opóźnienie.
+\end{summarybox}
+
+\section{Jednostka akwizycji: XIAO ESP32-S3}
+\begin{tabularx}{\textwidth}{@{}L{47mm}Y@{}}
+  \toprule
+  \textbf{Pytanie} & \textbf{Stan / wymagany test} \\
+  \midrule
+  Obsługa wielu sensorów o tym samym adresie & \placeholder{XSHUT/LPn, ekspander GPIO lub multiplekser I2C} \\
+  Przepustowość i format danych & \placeholder{pomiar dla 6 sensorów, statusów i timestampów} \\
+  Synchronizacja z kontrolerem lotu & \placeholder{źródło czasu, UART/CAN i błąd synchronizacji} \\
+  Funkcje bezpieczeństwa & \placeholder{progi zatrzymania, limit prędkości, zachowanie po utracie łącza} \\
+  Zasilanie i zakłócenia & \placeholder{pobór szczytowy, filtracja i odporność na ESC} \\
+  \bottomrule
+\end{tabularx}
+
+\section{Lokalizacja, SLAM i planowanie trasy}
+Sam pomiar odległości nie wystarczy do składania mapy. Potrzebne są co najmniej:
+\begin{itemize}
+  \item zsynchronizowana IMU i kalibracja orientacji każdego sensora;
+  \item estymacja przesunięcia, np. optical flow, VIO lub odometria LiDAR/ToF;
+  \item reprezentacja mapy dobrana do danych: płaszczyzny, siatka zajętości lub chmura;
+  \item lokalne unikanie przeszkód działające szybciej niż globalna optymalizacja mapy;
+  \item strategia eksploracji z warunkiem bezpiecznego powrotu lub lądowania.
+\end{itemize}
+
+\placeholder{porównanie kandydatów SLAM, planera lokalnego i strategii eksploracji}

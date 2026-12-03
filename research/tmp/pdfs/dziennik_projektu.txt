@@ -1,0 +1,589 @@
+DZIENNIK TECHNICZNY PROJEKTU
+
+
+
+Mapowanie i eksploracja
+nieznanego otoczenia dronem
+Fotogrametria, pomiary przestrzenne i autonomiczna nawigacja
+
+
+
+
+  Cel dokumentu
+  Jedno miejsce na założenia, wyniki eksperymentów,
+  porównania sprzętu, przegląd podobnych projektów
+  oraz decyzje projektowe. Dokument ma rosnąć razem
+  z prototypem i zachować ślad uzasadnień.
+
+
+
+
+Platforma               DeepSpace SEEKER35 3,5 cala
+Status                  dokument roboczy
+Wersja                  0.1
+Ostatnia aktualizacja   3 grudnia 2026 r.
+Autorzy
+                        [do uzupełnienia: imiona i nazwiska członków zespołu]
+DZIENNIK PROJEKTU • MAPOWANIE DRONEM
+
+
+
+
+Jak korzystać z dziennika
+Każda iteracja powinna kończyć się krótkim wpisem: co planowano, co rzeczywiście wykonano, ja-
+kie zebrano dane i jakie decyzje z nich wynikają. Wartości katalogowe należy odróżniać od wyników
+pomiaru na docelowym dronie.
+
+  Minimalny komplet dla nowego wyniku: data i konfiguracja sprzętu, wersja oprogramowania,
+  warunki testu, surowe dane lub ich lokalizacja, obserwacja, wniosek oraz następny krok.
+
+
+
+
+DeepSpace SEEKER35                                                                              i
+DZIENNIK PROJEKTU • MAPOWANIE DRONEM                                                               Spis treści
+
+
+
+
+Spis treści
+Jak korzystać z dziennika                                                                                    i
+
+1. Przegląd projektu                                                                                        1
+   1.1. Cel . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .   1
+   1.2. Możliwe zastosowania . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .          1
+   1.3. Zakres pierwszego prototypu . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .         1
+   1.4. Kryteria sukcesu . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .      1
+
+2. Dziennik prac                                                                                            3
+   2.1. Iteracja 1: 13.11–27.11 . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .       3
+        2.1.1. Plan i cele . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .      3
+        2.1.2. Wykonane prace . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .         3
+        2.1.3. Wnioski i otwarte pytania . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .        3
+        2.1.4. Następne kroki . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .       3
+   2.2. Szablon kolejnej iteracji . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .     4
+
+3. Badania                                                                                                  5
+   3.1. Sprzęt . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .    5
+        3.1.1. Kryteria oceny sensorów . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .          5
+        3.1.2. Wnioski z porównania . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .         5
+        3.1.3. Tabela porównawcza . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .           5
+        3.1.4. Rekomendacja i test rozstrzygający . . . . . . . . . . . . . . . . . . . . . . . .           7
+   3.2. Jednostka akwizycji: XIAO ESP32-S3 . . . . . . . . . . . . . . . . . . . . . . . . . . .            7
+   3.3. Lokalizacja, SLAM i planowanie trasy . . . . . . . . . . . . . . . . . . . . . . . . . . .          7
+
+4. Zestawienie podobnych projektów                                                                          8
+   4.1. Wnioski dla projektu . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .      8
+
+5. Decyzje, ryzyka i backlog                                                                                 9
+   5.1. Rejestr decyzji . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .      9
+   5.2. Rejestr ryzyk . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .      9
+   5.3. Backlog badań . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .       10
+
+6. Źródła i materiały robocze                                                                      11
+   6.1. Dokumenty w repozytorium . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 11
+   6.2. Najważniejsze materiały zewnętrzne . . . . . . . . . . . . . . . . . . . . . . . . . . . 11
+
+A. Szablon karty eksperymentu                                                                               12
+
+
+
+
+DeepSpace SEEKER35                                                                                           ii
+DZIENNIK PROJEKTU • MAPOWANIE DRONEM                                              Przegląd projektu
+
+
+
+ROZDZIAŁ 1
+
+Przegląd projektu
+1.1 Cel
+
+Projekt dotyczy mapowania i bezpiecznego przemieszczania się drona w nieznanym otoczeniu,
+przede wszystkim wewnątrz budynków. System ma wykrywać przeszkody, estymować ruch oraz
+tworzyć przybliżony model ścian, podłogi i sufitu. Cięższe obliczenia mapy mogą być wykonywane
+poza dronem, jednak funkcje bezpieczeństwa powinny pozostać lokalne i nie zależeć wyłącznie od
+łącza radiowego.
+
+
+1.2 Możliwe zastosowania
+
+ • rozpoznanie nieznanych budynków i przestrzeni niebezpiecznych dla ludzi;
+ • inspekcja wnętrz po awarii, pożarze lub uszkodzeniu konstrukcji;
+ • tworzenie uproszczonego modelu przestrzeni na potrzeby dalszej analizy;
+ • badanie algorytmów SLAM, eksploracji i planowania trasy na małej platformie;
+ • dokumentowanie zmian geometrii wnętrz w kolejnych przelotach.
+
+
+1.3 Zakres pierwszego prototypu
+
+Obszar                 Założenie robocze                                      Stan
+
+Platforma              DeepSpace SEEKER35 3,5 cala                                przyjęte
+Otoczenie              nieznane wnętrza; dominują ściany, podłoga i sufit         przyjęte
+Percepcja              lekki LiDAR lub zestaw czujników ToF oraz IMU              badanie
+Obliczenia             akwizycja i reakcje awaryjne lokalnie; mapowanie           robocze
+                       może działać poza dronem
+Sterowanie             początkowo lot wspomagany; autonomia rozwijana             robocze
+                       etapami
+Wynik                  mapa przybliżona, nie pomiar geodezyjny                    przyjęte
+
+
+
+1.4 Kryteria sukcesu
+
+Wartości progowe należy zatwierdzić po pierwszych pomiarach masy i zapasu ciągu.
+
+1. Stabilny lot z kompletnym wyposażeniem pomiarowym i akceptowalnym czasem lotu.
+2. Wiarygodne wykrywanie dużych przeszkód w wymaganych kierunkach.
+3. Zsynchronizowany zapis pomiarów odległości, IMU i stanu kontrolera lotu.
+
+
+
+
+DeepSpace SEEKER35                                                                               1
+DZIENNIK PROJEKTU • MAPOWANIE DRONEM                                         Przegląd projektu
+
+
+
+4. Odtworzenie podstawowej geometrii testowego pomieszczenia z błędem określonym ekspery-
+   mentalnie.
+5. Powtarzalna procedura testu, pozwalająca porównać kolejne warianty sprzętu i algorytmów.
+
+
+  Otwarte parametry akceptacyjne: maksymalna masa startowa, minimalny czas lotu, dopusz-
+  czalny błąd mapy, wymagana prędkość lotu oraz minimalna odległość bezpieczna.
+
+
+
+
+DeepSpace SEEKER35                                                                            2
+DZIENNIK PROJEKTU • MAPOWANIE DRONEM                                                Dziennik prac
+
+
+
+ROZDZIAŁ 2
+
+Dziennik prac
+2.1 Iteracja 1: 13.11–27.11
+
+2.1.1 Plan i cele
+
+• uruchomienie i rozpoznanie możliwości modułu XIAO ESP32-S3;
+• rozpoznanie wariantów LiDAR/ToF oraz określenie wymagań pomiarowych;
+• wstępny przegląd lokalizacji, SLAM i planowania trasy w nieznanym otoczeniu;
+• wybór pierwszego, możliwie lekkiego wariantu do testów stanowiskowych.
+
+
+2.1.2 Wykonane prace
+
+
+Zadanie                  Rezultat / dowód                                        Stan
+
+Porównanie sensorów      Opracowano wstępne porównanie Unitree L1, Cy-           wykonane
+                         gLiDAR D2, VL53L1X, VL53L5CX, VL53L8CX oraz
+                         LD06 z pionowymi ToF.
+XIAO ESP32-S3                                                                    w toku
+                         [do uzupełnienia: wersja środowiska, test interfej-
+                         sów, zużycie pamięci]
+Nawigacja w nieznanym                                                            w toku
+wnętrzu                  [do uzupełnienia: przejrzane algorytmy i najważniej-
+                         sze wnioski]
+Dane z testów                                                                    brak
+                         [do uzupełnienia: lokalizacja logów i opis konfigura-
+                         cji]
+
+
+2.1.3 Wnioski i otwarte pytania
+
+• Najbardziej obiecującym lekkim punktem startowym jest układ kilku wielostrefowych sensorów
+  ToF; wymaga on aktywnego uzupełniania martwych stref.
+• Nie znamy jeszcze rzeczywistego budżetu masy, energii i miejsca na ramie.
+• Należy ustalić, czy XIAO ESP32-S3 ma tylko agregować dane, czy również realizować lokalne
+  funkcje bezpieczeństwa.
+• Trzeba wybrać metodę estymacji przesunięcia: optical flow, VIO albo odometria oparta na da-
+  nych LiDAR/ToF.
+
+
+2.1.4 Następne kroki
+
+1. Zważyć kompletny dron i zmierzyć zapas ciągu z masą zastępczą.
+
+
+
+DeepSpace SEEKER35                                                                             3
+DZIENNIK PROJEKTU • MAPOWANIE DRONEM                                              Dziennik prac
+
+
+
+2. Uruchomić pojedynczy VL53L5CX i zmierzyć zasięg na typowych powierzchniach wnętrza.
+3. Zweryfikować równoległą obsługę kilku sensorów oraz przepływ danych przez XIAO ESP32-S3.
+4. Zdefiniować format logu z timestampami wspólnymi dla ToF, IMU i kontrolera lotu.
+
+
+2.2 Szablon kolejnej iteracji
+
+Skopiuj tę sekcję, nadaj jej zakres dat i zastąp pola opisem wyników.
+
+
+Plan i cele
+
+[do uzupełnienia: 3–5 mierzalnych celów iteracji]
+
+
+Wykonane prace
+
+[do uzupełnienia: co wykonano, w jakiej konfiguracji i gdzie znajdują się dane]
+
+
+Wyniki
+
+[do uzupełnienia: liczby, wykresy, obserwacje i niepewności]
+
+
+Decyzje i uzasadnienie
+
+[do uzupełnienia: co przyjęto lub odrzucono oraz na podstawie jakich dowodów]
+
+
+Następne kroki
+
+[do uzupełnienia: zadania, właściciele i kryteria ukończenia]
+
+
+
+
+DeepSpace SEEKER35                                                                           4
+DZIENNIK PROJEKTU • MAPOWANIE DRONEM                                                       Badania
+
+
+
+ROZDZIAŁ 3
+
+Badania
+3.1 Sprzęt
+
+3.1.1 Kryteria oceny sensorów
+
+Najważniejsze kryteria dla drona 3,5 cala to: masa całego toru pomiarowego, pobór mocy, martwe
+strefy, minimalny i użyteczny zasięg, odporność na światło i rodzaj powierzchni, przepustowość
+interfejsu oraz koszt integracji z ROS 2.
+
+   Maksymalny zasięg katalogowy zależy od reflektancji powierzchni, oświetlenia, kąta padania
+   i ustawień sensora. Podane masy nie obejmują przewodów, mocowań, przetwornic ani osłon,
+   o ile nie zaznaczono inaczej.
+
+
+
+3.1.2 Wnioski z porównania
+
+Unitree L1 daje najpełniejszą geometrię 3D i 360 stopni w poziomie, ale 230 g, około 6 W i duży
+gabaryt czynią go wariantem wysokiego ryzyka dla drona 3,5 cala. W typowym ustawieniu nie obej-
+muje dolnej półsfery.
+CygLiDAR D2 jest lżejszy i daje obraz głębi 160 × 60, lecz jeden moduł pozostawia ślepe boki i tył,
+a kilka sztuk szybko zwiększa masę i koszt.
+VL53L1X jest bardzo lekki i został użyty w badaniach nad mapowaniem wnętrz przez mikrodrona.
+Pojedynczy promień z każdego kierunku tworzy jednak rzadką mapę i łatwo pomija małe prze-
+szkody.
+VL53L5CX dostarcza 64 strefy w polu 45 × 45 stopni. Sześć modułów stanowi najlepszy kompro-
+mis dla pierwszego prototypu, ale cztery sensory poziome nie pokrywają stale całego azymutu,
+więc mapa wymaga kontrolowanych obrotów yaw.
+VL53L8CX ma podobną geometrię pomiaru, lepszą odporność na światło otoczenia i SPI. Integra-
+cja zasilania oraz oprogramowania jest trudniejsza.
+LD06 z dwoma pionowymi ToF zapewnia natychmiastowy skan 360 stopni w jednej płaszczyźnie
+oraz osobne pomiary podłogi i sufitu. To dobry wariant do nawigacji 2D i mapy 2,5D, lecz nie daje
+pełnej geometrii 3D.
+
+
+3.1.3 Tabela porównawcza
+
+
+
+
+DeepSpace SEEKER35                                                                               5
+DeepSpace SEEKER35
+
+
+
+
+                                                                                                                                                                                          DZIENNIK PROJEKTU • MAPOWANIE DRONEM
+                     Wariant           Dane i pole widzenia        Zasięg          Masa          Moc             Koszt           Najlepsze zastosowanie       Główne ograniczenie
+
+                     Unitree L1        chmura 3D; 360° × 90°       10–30 m         230 g         ok. 6 W         249–309 USD     pełniejsze mapowanie 3D      masa, gabaryt i niewi-
+                                                                                                                                                              doczna dolna półsfera
+
+                     1 × CygLiDAR D2 obraz 3D 160 × 60; 120° ×     ok. 2 m w 3D;   ok. 31 g      1,2 W           ok. 182 USD     przednie wykrywanie prze-    ślepe boki i tył; krótki
+                                     65°                           do 7 m w 2D                                                   szkód                        zasięg 3D
+
+                     3 × CygLiDAR D2 trzy obrazy głębi; nominal-   ok. 2 m w 3D    ok. 93 g      3,6 W           ok. 546 USD     bliskie pokrycie dookoła     duża masa i cena; ograni-
+                                     nie 360° w poziomie                                                                                                      czone pokrycie pionowe
+
+                     6 × VL53L1X       sześć pojedynczych pomia-   do 4 m          ok. 3 g dla   ok. 0,34 W      ok. 138 USD     najlżejsze mapowanie pła-    rzadka mapa i duże mar-
+                                       rów; stożki 15–27°                          płytek Po-                                    skich wnętrz                 twe strefy
+                                                                                   lolu
+
+                     6 × VL53L5CX      sześć obrazów 8 × 8; każdy do 4 m           ok. 11,4 g    ok. 1,3–        ok. 120 USD     lekki prototyp mapowania i   luki poziome; potrzebne
+                                       45° × 45°                                   dla płytek    1,9 W                           nawigacji                    obroty yaw
+                                                                                   Adafruit
+
+                     6 × VL53L8CX      sześć obrazów 8 × 8; każdy do 4 m           zależna od    ok. 1,3 W dla   od ok. 45 EUR   lekki ToF o lepszej odporno- trudniejsze zasilanie i
+                                       45° × 45°                                   płytki        układów                         ści na światło               mniej gotowego ROS 2
+
+                     LD06 + 2 ToF      skan 2D 360° oraz pomiar    LD06 do 12 m    ok. 43–46 g   ok. 0,9 W +     ok. 100–        ciągła nawigacja 360° i      brak pełnej geometrii
+                                       góra–dół                    na jasnym                     ToF             150 EUR/USD     mapa 2,5D                    poza płaszczyzną skanu
+                                                                   celu
+
+
+
+
+                                                                                                                                                                                          Badania
+6
+DZIENNIK PROJEKTU • MAPOWANIE DRONEM                                                        Badania
+
+
+
+3.1.4 Rekomendacja i test rozstrzygający
+
+Pierwszy prototyp powinien użyć sześciu VL53L5CX: czterech poziomych co 90 stopni oraz po jed-
+nym w górę i w dół. Jeżeli kluczowe okaże się ciągłe widzenie ścian dookoła bez obracania drona,
+należy porównać go z wariantem LD06 + dwa pionowe ToF. Unitree L1 warto rozważyć dopiero po
+teście ciągu z masą zastępczą i sprawdzeniu miejsca na ramie.
+
+   Najbliższy eksperyment: zmierzyć rzeczywisty zasięg pojedynczego VL53L5CX na białej i
+   ciemnej ścianie, szkle oraz powierzchni ustawionej pod kątem. Zapisać odsetek poprawnych
+   stref, szum, częstotliwość i opóźnienie.
+
+
+
+3.2 Jednostka akwizycji: XIAO ESP32-S3
+
+Pytanie                       Stan / wymagany test
+
+Obsługa wielu sensorów o
+tym samym adresie             [do uzupełnienia: XSHUT/LPn, ekspander GPIO lub multiplekser I2C]
+Przepustowość i format
+danych                        [do uzupełnienia: pomiar dla 6 sensorów, statusów i timestampów]
+Synchronizacja z kontrole-
+rem lotu                      [do uzupełnienia: źródło czasu, UART/CAN i błąd synchronizacji]
+Funkcje bezpieczeństwa
+                              [do uzupełnienia: progi zatrzymania, limit prędkości, zachowanie po
+                              utracie łącza]
+Zasilanie i zakłócenia
+                              [do uzupełnienia: pobór szczytowy, filtracja i odporność na ESC]
+
+
+
+3.3 Lokalizacja, SLAM i planowanie trasy
+
+Sam pomiar odległości nie wystarczy do składania mapy. Potrzebne są co najmniej:
+ • zsynchronizowana IMU i kalibracja orientacji każdego sensora;
+ • estymacja przesunięcia, np. optical flow, VIO lub odometria LiDAR/ToF;
+ • reprezentacja mapy dobrana do danych: płaszczyzny, siatka zajętości lub chmura;
+ • lokalne unikanie przeszkód działające szybciej niż globalna optymalizacja mapy;
+ • strategia eksploracji z warunkiem bezpiecznego powrotu lub lądowania.
+[do uzupełnienia: porównanie kandydatów SLAM, planera lokalnego i strategii eksploracji]
+
+
+
+
+DeepSpace SEEKER35                                                                                  7
+DZIENNIK PROJEKTU • MAPOWANIE DRONEM                                          Zestawienie podobnych projektów
+
+
+
+ROZDZIAŁ 4
+
+Zestawienie podobnych projektów
+Poniższe realizacje pokazują różne kompromisy między masą, gęstością danych i autonomią. Nie
+należy przenosić ich wyników bezpośrednio na SEEKER35, ponieważ różnią się platformą, środo-
+wiskiem i metodą estymacji ruchu.
+
+    Projekt             Platforma        Sensory           Co pokazano                Znaczenie i ogranicze-
+                                                                                      nie
+
+    Microdrone-Based    mikrodron        6 × VL53L1X,      rzeczywiste mapowanie      najmocniejszy punkt
+    Indoor Mapping      182 × 158 ×      optical flow,     ścian, podłogi i sufitu;   odniesienia dla sze-
+    with Graph SLAM     56 mm; ok.       IMU               grafowy SLAM i do-         ściu kierunków; mapa
+                        401,5 g                            mknięcia pętli             rzadka, lot nie był w
+                                                                                      pełni autonomiczny
+
+    NanoSLAM            Crazyflie 2.1;   4 × VL53L5CX,     autonomiczny, pokła-       potwierdza użyteczność
+                        ok. 44 g z wy-   Flow deck,        dowy SLAM i mapowa-        wielostrefowych ToF;
+                        posażeniem       GAP9              nie 2D                     brak podłogi, sufitu i
+                                                                                      pełnej mapy 3D
+
+    Matrix ToF Drones   Crazyflie 2.1;   przedni           pokładowe omijanie    dowód dla nawigacji
+                        ok. 35 g         VL53L5CX,         przeszkód w nieznanym lokalnej; nie tworzono
+                                         Flow deck         wnętrzu               mapy SLAM
+
+    L1 + FAST-LIO /     dron ok.         Unitree L1, IMU   krótki stabilny lot we     pokazuje jakość danych
+    Point-LIO           2,45 kg, Pi-                       wnętrzu z odometrią        i problem drgań wirnika;
+                        xhawk 4 i Jet-                     LiDAR                      platforma wielokrotnie
+                        son                                                           większa od SEEKER35
+
+    RTOB SLAM           heksakopter ok. LiDAR 2D, dolny mapowanie i lokalizacja       wspiera architekturę
+                        0,9 m           dalmierz, IMU   2D w czasie rzeczywi-         360° + wysokość; nie
+                                                        stym                          dowodzi wykonalności
+                                                                                      masowej na dronie 3,5
+                                                                                      cala
+
+
+
+
+4.1 Wnioski dla projektu
+
+1. Sześć prostych kierunków może wystarczyć do odtworzenia płaskiej geometrii pomieszczenia,
+   jeżeli estymacja ruchu jest stabilna.
+2. Wielostrefowy ToF poprawia lokalne wykrywanie przeszkód bez dużego wzrostu masy, ale
+   cztery moduły poziome pozostawiają luki w azymucie.
+3. Skaner 360 stopni upraszcza obserwację ścian, lecz pozostaje rozwiązaniem planarnym i wy-
+   maga korekcji przechyłu drona.
+4. Pełny LiDAR 3D przenosi ryzyko z algorytmu na mechanikę, energię i udźwig.
+
+
+
+
+DeepSpace SEEKER35                                                                                               8
+DZIENNIK PROJEKTU • MAPOWANIE DRONEM                                           Decyzje, ryzyka i backlog
+
+
+
+ROZDZIAŁ 5
+
+Decyzje, ryzyka i backlog
+5.1 Rejestr decyzji
+
+ID          Data              Decyzja i uzasadnienie                Warunek ponownego otwarcia
+
+DEC-001     03.12.2026        Pierwszym kandydatem do pro-          Wyniki testu zasięgu albo inte-
+                              totypu jest 6 × VL53L5CX: naj-        gracji kilku sensorów nie spełnią
+                              lepszy obecnie kompromis masy,        kryteriów.
+                              kosztu i ilości danych.
+DEC-002     03.12.2026        Unitree L1 pozostaje wariantem        Test z masą zastępczą potwier-
+                              rezerwowym do czasu pomiaru           dzi stabilny lot i akceptowalny
+                              udźwigu i miejsca na ramie.           czas lotu.
+DEC-003
+            [do uzupełnie-    [do uzupełnienia: decyzja i do-       [do uzupełnienia: co może ją zmie-
+            nia: data]        wody]                                 nić]
+
+
+
+5.2 Rejestr ryzyk
+
+Ryzyko                       Prawdop.        Wpływ              Ograniczenie / test
+
+Zbyt mały zapas ciągu i      wysokie         wysoki             pomiar masy, thrust stand i test z
+czasu lotu                                                      masą zastępczą
+Martwe strefy między         wysokie         wysoki             model pól widzenia, test przeszkód i
+sensorami                                                       kontrolowane obroty yaw
+Błędy na czarnych, szkla-    wysokie         wysoki             test materiałów; łączenie pomiarów i
+nych i skośnych po-                                             zachowawcze progi
+wierzchniach
+Dryf estymacji pozy          wysokie         wysoki             pętle testowe, optical flow/VIO i do-
+                                                                mknięcia pętli
+Zakłócenia zasilania i       średnie         wysoki             osobna filtracja, log napięcia, sztywne
+drgania                                                         mocowanie i analiza widma
+Utrata łącza z oblicze-      średnie         wysoki             lokalny stan bezpieczny, limit prędko-
+niami zewnętrznymi                                              ści i procedura lądowania
+
+
+
+
+DeepSpace SEEKER35                                                                                      9
+DZIENNIK PROJEKTU • MAPOWANIE DRONEM                                  Decyzje, ryzyka i backlog
+
+
+
+5.3 Backlog badań
+
+ID        Zadanie / kryterium ukończenia                  Priorytet         Stan
+
+BAD-001   Budżet masy i energii kompletnego drona, łącznie P0                 do zrobienia
+          z przewodami i mocowaniami
+BAD-002   Stanowiskowy test VL53L5CX na co najmniej        P0                 do zrobienia
+          czterech materiałach i trzech kątach
+BAD-003   Równoległy odczyt 6 sensorów przez XIAO ESP32- P0                   do zrobienia
+          S3 z timestampami
+BAD-004   Porównanie optical flow, VIO i odometrii opartej P1                 do zrobienia
+          na odległościach
+BAD-005   Prototyp mapy pomieszczenia z odtworzeniem       P1                 do zrobienia
+          trajektorii i metryką błędu
+BAD-006   Test lokalnego zachowania awaryjnego po utracie P1                  do zrobienia
+          telemetrii
+
+
+
+
+DeepSpace SEEKER35                                                                           10
+DZIENNIK PROJEKTU • MAPOWANIE DRONEM                                Źródła i materiały robocze
+
+
+
+ROZDZIAŁ 6
+
+Źródła i materiały robocze
+6.1 Dokumenty w repozytorium
+
+• krotkie_zestawienie_lidarow.md – skrócone porównanie wariantów;
+• raport_lidar_dron.md – rozszerzony raport z parametrami, źródłami producentów i omó-
+  wieniem prac badawczych.
+
+
+6.2 Najważniejsze materiały zewnętrzne
+
+• Unitree L1: strona producenta
+• UniLiDAR: oficjalny SDK i ROS 2
+• CygLiDAR D2: strona producenta
+• VL53L1X: strona produktu ST
+• VL53L5CX: strona produktu ST
+• VL53L8CX: strona produktu ST
+• LD06: sterownik ROS 2
+• Microdrone-Based Indoor Mapping with Graph SLAM
+• NanoSLAM
+• Matrix ToF Drones
+
+  Ceny, dostępność, sterowniki i parametry produktów mogą się zmieniać. Przed zakupem na-
+  leży ponownie sprawdzić dokumentację konkretnej rewizji.
+
+
+
+
+DeepSpace SEEKER35                                                                          11
+DZIENNIK PROJEKTU • MAPOWANIE DRONEM                                 Szablon karty eksperymentu
+
+
+
+ROZDZIAŁ A
+
+Szablon karty eksperymentu
+Pole                   Treść
+
+Identyfikator i data
+                       [do uzupełnienia: EXP-XXX; RRRR-MM-DD]
+Pytanie badawcze
+                       [do uzupełnienia: co dokładnie chcemy rozstrzygnąć]
+Hipoteza
+                       [do uzupełnienia: oczekiwany wynik i uzasadnienie]
+Konfiguracja
+                       [do uzupełnienia: rama, masa, akumulator, sensory, firmware, parametry]
+Metoda
+                       [do uzupełnienia: procedura umożliwiająca powtórzenie testu]
+Dane surowe
+                       [do uzupełnienia: ścieżka do plików lub repozytorium]
+Wynik
+                       [do uzupełnienia: liczby, wykresy i obserwacje]
+Wniosek
+                       [do uzupełnienia: odpowiedź na pytanie badawcze]
+Następny krok
+                       [do uzupełnienia: decyzja lub kolejny eksperyment]
+
+
+
+
+                           Koniec wersji 0.1 • dokument roboczy
+
+
+
+
+DeepSpace SEEKER35                                                                          12
+

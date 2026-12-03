@@ -1,0 +1,67 @@
+\chapter{Źródła i materiały robocze}
+
+\section{Dokumenty w repozytorium}
+\begin{itemize}
+  \item \texttt{krotkie\_zestawienie\_lidarow.md} -- skrócone porównanie wariantów;
+  \item \texttt{raport\_lidar\_dron.md} -- rozszerzony raport z parametrami,
+    źródłami producentów i omówieniem prac badawczych.
+\end{itemize}
+
+\section{Dane katalogowe i źródła ilustracji}
+\begin{itemize}
+  \item Unitree L1: \href{https://www.unitree.com/LiDAR/}{strona producenta},
+    \href{https://github.com/unitreerobotics/unilidar_sdk}{oficjalny SDK i ROS~2};
+  \item CygLiDAR D2: \href{https://cygbot.com/s2/s2_1.php}{strona producenta},
+    \href{https://www.sparkfun.com/cygbot-cyglidar-d2.html}{zdjęcie zestawu SparkFun};
+  \item VL53L1X: \href{https://www.st.com/resource/en/datasheet/vl53l1x.pdf}{karta katalogowa ST};
+  \item VL53L5CX: \href{https://www.st.com/resource/en/datasheet/vl53l5cx.pdf}{karta katalogowa ST};
+  \item VL53L8CX: \href{https://www.st.com/resource/en/datasheet/vl53l8cx.pdf}{karta katalogowa ST};
+  \item LD06: \href{https://github.com/ldrobotSensorTeam/ldlidar_stl_ros2}{oficjalny sterownik ROS~2},
+    \href{https://ardupilot.org/rover/docs/common-ld06.html}{zdjęcie w dokumentacji ArduPilot}.
+\end{itemize}
+
+\section{Podstawa kosztów wariantów}
+Ceny detaliczne sprawdzone 3 grudnia 2026 r., bez podatków i wysyłki:
+\begin{itemize}
+  \item Unitree L1: \href{https://shop.unitree.com/products/unitree-4d-lidar-l1}{sklep Unitree};
+  \item CygLiDAR D2: \href{https://www.sparkfun.com/cygbot-cyglidar-d2.html}{SparkFun};
+  \item VL53L1X: \href{https://www.pololu.com/product/3415}{płytka Pololu};
+  \item VL53L5CX: \href{https://www.adafruit.com/product/6503}{płytka Adafruit};
+  \item VL53L8CX: \href{https://www.pololu.com/product/3419}{płytka Pololu};
+  \item LD06: orientacyjna cena detaliczna około 76~USD; wariant obejmuje również
+    dwie płytki VL53L5CX.
+\end{itemize}
+
+\section{Publikacje przypisane do konkretnych sensorów}
+\begin{itemize}
+  \item \textbf{VL53L1X:} Karam, S.; Nex, F.; Chidura, B.T.; Kerle, N.,
+    \href{https://doi.org/10.3390/drones6110352}{\emph{Microdrone-Based Indoor
+    Mapping with Graph SLAM}}, \emph{Drones} 6(11), 352, 2022,
+    DOI: 10.3390/drones6110352.
+  \item \textbf{VL53L5CX:} Niculescu, V.; Polonelli, T.; Magno, M.; Benini, L.,
+    \href{https://doi.org/10.1109/JIOT.2023.3339254}{\emph{NanoSLAM: Enabling
+    Fully Onboard SLAM for Tiny Robots}}, \emph{IEEE Internet of Things Journal}
+    11(8), 13584--13607, 2024, DOI: 10.1109/JIOT.2023.3339254.
+  \item \textbf{VL53L5CX:} Müller, H.; Niculescu, V.; Polonelli, T.; Magno, M.; Benini, L.,
+    \href{https://arxiv.org/abs/2208.12624}{\emph{Robust and Efficient Depth-based
+    Obstacle Avoidance for Autonomous Miniaturized UAVs}}, arXiv:2208.12624, 2022.
+  \item \textbf{VL53L8CX:} Basnet, S.; Andersen, J.C.; Boukas, E.,
+    \href{https://doi.org/10.3390/s26041140}{\emph{Design and Implementation of a
+    Low-Cost Perception System for Aerial Robots in Confined Spaces}},
+    \emph{Sensors} 26(4), 1140, 2026, DOI: 10.3390/s26041140.
+  \item \textbf{Architektura 2D LiDAR + wysokość, ale nie LD06:} Bauersfeld, L.; Ducard, G.,
+    \href{https://doi.org/10.3390/vehicles3040046}{\emph{RTOB SLAM: Real-Time
+    Onboard Laser-Based Localization and Mapping}}, \emph{Vehicles} 3(4),
+    778--789, 2021, DOI: 10.3390/vehicles3040046. Paper używa RPLIDAR A2M4.
+\end{itemize}
+
+\section{Skład dokumentu}
+Styl oparto na oficjalnym pakiecie
+\href{https://github.com/vEnhance/dotfiles/blob/main/texmf/tex/latex/evan/evan.sty}{\texttt{evan.sty}}
+Evana Chena, udostępnionym na licencji Boost Software License 1.0. Kopia pliku
+z pełnym tekstem licencji znajduje się w katalogu źródłowym dokumentu.
+
+\begin{warningbox}
+  Ceny, dostępność, sterowniki i parametry produktów mogą się zmieniać.
+  Przed zakupem należy ponownie sprawdzić dokumentację konkretnej rewizji.
+\end{warningbox}

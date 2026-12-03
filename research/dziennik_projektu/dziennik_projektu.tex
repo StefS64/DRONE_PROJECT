@@ -1,0 +1,168 @@
+\documentclass[11pt,a4paper,openany]{scrreprt}
+
+\usepackage[polish]{babel}
+\usepackage{fontspec}
+\defaultfontfeatures{Ligatures=TeX}
+\setmainfont{Nimbus Roman}
+\setsansfont{Nimbus Sans}
+\setmonofont{Liberation Mono}
+
+% Oficjalny pakiet Evana Chena, udostępniony na licencji Boost 1.0.
+% Źródło: https://github.com/vEnhance/dotfiles/blob/main/texmf/tex/latex/evan/evan.sty
+% Składowe trybu „sexy” wybieramy osobno; nagłówki KOMA definiujemy niżej,
+% co omija błąd zgodności bieżącego evan.sty bez modyfikowania pliku źródłowego.
+\usepackage[boxthm,secthm,nocolorsec,nohdr,noasy,noauthor,nobritish]{evan}
+
+\usepackage{microtype}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{longtable}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage{multicol}
+\usepackage{pdflscape}
+\usepackage{ragged2e}
+\usepackage{tikz}
+\usepackage{bookmark}
+\usepackage{caption}
+\usepackage{needspace}
+
+\definecolor{DronePurple}{HTML}{5B3F92}
+\definecolor{DroneTeal}{HTML}{087F8C}
+\definecolor{DroneGold}{HTML}{B66A00}
+\definecolor{Muted}{HTML}{64727C}
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=RoyalBlue,
+  urlcolor=RubineRed,
+  citecolor=ForestGreen,
+  pdftitle={Dziennik projektu mapowania dronem},
+  pdfauthor={Zespół projektu Dron Mapper},
+  pdfsubject={Dziennik badań, porównanie sensorów i rejestr decyzji}
+}
+
+\setlength{\emergencystretch}{3em}
+\setlist[itemize]{leftmargin=5mm,itemsep=2pt,topsep=3pt}
+\setlist[enumerate]{leftmargin=6mm,itemsep=2pt,topsep=3pt}
+\renewcommand{\arraystretch}{1.18}
+\setcounter{tocdepth}{2}
+\setcounter{secnumdepth}{3}
+
+\setkomafont{chapter}{\Huge\bfseries\sffamily\color{MidnightBlue}}
+\setkomafont{section}{\Large\bfseries\sffamily\color{MidnightBlue}}
+\setkomafont{subsection}{\large\bfseries\sffamily\color{RoyalBlue}}
+\setkomafont{subsubsection}{\normalsize\bfseries\sffamily\color{DronePurple}}
+\setkomafont{author}{\Large\bfseries}
+\addtokomafont{partprefix}{\rmfamily}
+\addtokomafont{chapterprefix}{\raggedleft}
+\RedeclareSectionCommand[beforeskip=0.5em]{chapter}
+\renewcommand*{\partformat}{\color{purple}\scalebox{2.5}{\thepart}\enlargethispage{2em}}
+\renewcommand*{\chapterformat}{\mbox{%
+  \scalebox{1.5}{\chapappifchapterprefix{\nobreakspace}}%
+  \scalebox{2.718}{\color{purple}\thechapter}\enskip}}
+\renewcommand*{\sectionformat}{\color{purple}\S\thesection\enskip}
+\renewcommand*{\subsectionformat}{\color{purple}\S\thesubsection\enskip}
+\renewcommand*{\subsubsectionformat}{\color{purple}\S\thesubsubsection\enskip}
+\addtokomafont{paragraph}{\color{orange!35!black}\P\ }
+\KOMAoptions{numbers=noenddot}
+\ihead{\footnotesize\textbf{Dron Mapper} --- 3 grudnia 2026}
+\ohead{\footnotesize\textbf{Dziennik mapowania dronem}}
+\cfoot{\pagemark}
+\pagestyle{scrheadings}
+\captionsetup{font=small,labelfont={bf,color=MidnightBlue},justification=centering}
+
+\newcolumntype{Y}{>{\RaggedRight\arraybackslash}X}
+\newcolumntype{L}[1]{>{\RaggedRight\arraybackslash}p{#1}}
+\newcolumntype{C}[1]{>{\Centering\arraybackslash}p{#1}}
+
+\newcommand{\placeholder}[1]{%
+  \begingroup\color{Muted}\itshape[do uzupełnienia: #1]\endgroup}
+\newcommand{\status}[1]{%
+  \tikz[baseline=(X.base)]\node[rounded corners=2pt,fill=Lavender!45,text=MidnightBlue,
+  inner xsep=5pt,inner ysep=2pt,font=\footnotesize\bfseries] (X) {#1};}
+\newcommand{\yes}{\textcolor{ForestGreen}{\bfseries tak}}
+\newcommand{\partly}{\textcolor{DroneGold}{\bfseries częściowo}}
+\newcommand{\no}{\textcolor{Muted}{nie}}
+
+\newtcolorbox{summarybox}[1][]{bluebox,#1}
+\newtcolorbox{warningbox}[1][]{redbox,#1}
+\newtcolorbox{evidencebox}[1][]{greenbox,#1}
+\newtcolorbox{decisionbox}[1][]{purplebox,#1}
+
+\titlehead{\vocab{DZIENNIK TECHNICZNY PROJEKTU}}
+\subject{Dron Mapper --- platforma 3,5 cala}
+\title{Mapowanie i eksploracja\\nieznanego otoczenia dronem}
+\subtitle{Fotogrametria, pomiary przestrzenne i autonomiczna nawigacja}
+\author{Zespół projektu Dron Mapper}
+\date{3 grudnia 2026 r.\\[2mm]\small Wersja 0.2 --- dokument roboczy}
+\publishers{\small Skład oparty na oficjalnym pakiecie \texttt{evan.sty} Evana Chena}
+
+\begin{document}
+\hypersetup{pageanchor=false}
+\pagenumbering{gobble}
+
+\maketitle
+
+\hypersetup{pageanchor=true}
+\pagenumbering{roman}
+\chapter*{O dokumencie}
+\addcontentsline{toc}{chapter}{O dokumencie}
+\begin{summarybox}[title={Cel dokumentu}]
+Jedno miejsce na założenia, wyniki eksperymentów, porównania sprzętu,
+przegląd podobnych projektów oraz decyzje projektowe. Dokument ma rosnąć razem
+z prototypem i zachować ślad uzasadnień.
+\end{summarybox}
+
+\section*{Jak korzystać z dziennika}
+Każda iteracja powinna kończyć się krótkim wpisem: co planowano, co rzeczywiście
+wykonano, jakie zebrano dane i jakie decyzje z nich wynikają. Wartości katalogowe
+należy odróżniać od wyników pomiaru na docelowym dronie.
+
+\begin{summarybox}
+  \textbf{Minimalny komplet dla nowego wyniku:}
+  data i konfiguracja sprzętu, wersja oprogramowania, warunki testu, surowe dane
+  lub ich lokalizacja, obserwacja, wniosek oraz następny krok.
+\end{summarybox}
+
+\begingroup
+\small
+\setlength{\parskip}{0pt}
+\tableofcontents
+\endgroup
+\clearpage
+\pagenumbering{arabic}
+
+\input{sekcje/01_przeglad}
+\input{sekcje/02_dziennik}
+\input{sekcje/03_badania}
+\input{sekcje/04_zestawienie_projektow}
+\input{sekcje/05_decyzje_ryzyka}
+\input{sekcje/06_zrodla}
+
+\appendix
+\chapter{Szablon karty eksperymentu}
+\noindent
+\begin{tabularx}{\textwidth}{@{}L{43mm}Y@{}}
+  \toprule
+  \textbf{Pole} & \textbf{Treść} \\
+  \midrule
+  Identyfikator i data & \placeholder{EXP-XXX; RRRR-MM-DD} \\
+  Pytanie badawcze & \placeholder{co dokładnie chcemy rozstrzygnąć} \\
+  Hipoteza & \placeholder{oczekiwany wynik i uzasadnienie} \\
+  Konfiguracja & \placeholder{rama, masa, akumulator, sensory, firmware, parametry} \\
+  Metoda & \placeholder{procedura umożliwiająca powtórzenie testu} \\
+  Dane surowe & \placeholder{ścieżka do plików lub repozytorium} \\
+  Wynik & \placeholder{liczby, wykresy i obserwacje} \\
+  Wniosek & \placeholder{odpowiedź na pytanie badawcze} \\
+  Następny krok & \placeholder{decyzja lub kolejny eksperyment} \\
+  \bottomrule
+\end{tabularx}
+
+\vfill
+\begin{center}
+  \color{Muted}\small Koniec wersji 0.2 \textbullet{} dokument roboczy
+\end{center}
+
+\end{document}

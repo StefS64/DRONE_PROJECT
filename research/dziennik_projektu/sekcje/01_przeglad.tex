@@ -1,0 +1,48 @@
+\chapter{Przegląd projektu}
+
+\section{Cel}
+Projekt dotyczy mapowania i bezpiecznego przemieszczania się drona w nieznanym
+otoczeniu, przede wszystkim wewnątrz budynków. System ma wykrywać przeszkody,
+estymować ruch oraz tworzyć przybliżony model ścian, podłogi i sufitu. Cięższe
+obliczenia mapy mogą być wykonywane poza dronem, jednak funkcje bezpieczeństwa
+powinny pozostać lokalne i nie zależeć wyłącznie od łącza radiowego.
+
+\section{Możliwe zastosowania}
+\begin{itemize}
+  \item rozpoznanie nieznanych budynków i przestrzeni niebezpiecznych dla ludzi;
+  \item inspekcja wnętrz po awarii, pożarze lub uszkodzeniu konstrukcji;
+  \item tworzenie uproszczonego modelu przestrzeni na potrzeby dalszej analizy;
+  \item badanie algorytmów SLAM, eksploracji i planowania trasy na małej platformie;
+  \item dokumentowanie zmian geometrii wnętrz w kolejnych przelotach.
+\end{itemize}
+
+\section{Zakres pierwszego prototypu}
+\begin{tabularx}{\textwidth}{@{}L{36mm}Y L{28mm}@{}}
+  \toprule
+  \textbf{Obszar} & \textbf{Założenie robocze} & \textbf{Stan} \\
+  \midrule
+  Platforma & Dron Mapper --- platforma 3,5 cala & \status{przyjęte} \\
+  Otoczenie & nieznane wnętrza; dominują ściany, podłoga i sufit & \status{przyjęte} \\
+  Percepcja & lekki LiDAR lub zestaw czujników ToF oraz IMU & \status{badanie} \\
+  Obliczenia & akwizycja i reakcje awaryjne lokalnie; mapowanie może działać poza dronem & \status{robocze} \\
+  Sterowanie & początkowo lot wspomagany; autonomia rozwijana etapami & \status{robocze} \\
+  Wynik & mapa przybliżona, nie pomiar geodezyjny & \status{przyjęte} \\
+  \bottomrule
+\end{tabularx}
+
+\section{Kryteria sukcesu}
+Wartości progowe należy zatwierdzić po pierwszych pomiarach masy i zapasu ciągu.
+
+\begin{enumerate}
+  \item Stabilny lot z kompletnym wyposażeniem pomiarowym i akceptowalnym czasem lotu.
+  \item Wiarygodne wykrywanie dużych przeszkód w wymaganych kierunkach.
+  \item Zsynchronizowany zapis pomiarów odległości, IMU i stanu kontrolera lotu.
+  \item Odtworzenie podstawowej geometrii testowego pomieszczenia z błędem określonym eksperymentalnie.
+  \item Powtarzalna procedura testu, pozwalająca porównać kolejne warianty sprzętu i algorytmów.
+\end{enumerate}
+
+\begin{warningbox}
+  \textbf{Otwarte parametry akceptacyjne:}
+  maksymalna masa startowa, minimalny czas lotu, dopuszczalny błąd mapy,
+  wymagana prędkość lotu oraz minimalna odległość bezpieczna.
+\end{warningbox}
